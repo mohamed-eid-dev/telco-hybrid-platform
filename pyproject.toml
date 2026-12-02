@@ -1,0 +1,52 @@
+[project]
+name = "telco"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Mohamed Eid", email = "myg4527@gmail.com" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "confluent-kafka>=2.5,<3",
+    "dbt-postgres>=1.9,<2",
+    "fastapi>=0.110,<1",
+    "joblib>=1.4,<2",
+    "numpy>=1.26,<3",
+    "pandas>=2.0,<3",
+    "psycopg2-binary>=2.9,<3",
+    "pyspark==3.5.5",
+    "python-dotenv>=1.0,<2",
+    "requests>=2.32,<3",
+    "scikit-learn>=1.5,<2",
+    "streamlit>=1.38,<2",
+    "uvicorn>=0.30,<1",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.24,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "black>=26.10.1",
+    "httpx>=0.29.0",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F"]
+ignore = ["E501"]  # Black handles line length in the pre-commit hook.
+
+[tool.black]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
